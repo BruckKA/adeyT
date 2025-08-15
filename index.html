@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adey's Threads - Handmade with Love</title>
+    
+    <!-- Google Fonts for a beautiful typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- All the styling (CSS) is right here in the HTML file -->
+    <style>
+        /* --- Global Styles & Variables --- */
+        :root {
+            --primary-color: #E9AFA3; /* Peach from logo */
+            --secondary-color: #f4eade; /* Light cream */
+            --text-color: #4a4a4a; /* Dark gray */
+            --header-bg: #ffffff;
+            --footer-bg: #4a4a4a;
+            --footer-text: #f4eade;
+            --font-family: 'Poppins', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth; /* This creates the smooth scrolling effect! */
+        }
+
+        body {
+            font-family: var(--font-family);
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #fdf9f7; /* Very light background */
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        h1, h2, h3 {
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            color: var(--text-color);
+        }
+
+        p {
+            margin-bottom: 20px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* --- Header & Navigation --- */
+        header {
+            background-color: var(--header-bg);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav .logo-link {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        nav .logo {
+            height: 50px;
+            width: 50px;
+            margin-right: 10px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary-color);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            background-color: var(--primary-color);
+            color: white;
+            min-height: 60vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: white;
+            color: var(--primary-color);
+            padding: 12px 25px;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            border: 2px solid white;
+        }
+
+        .cta-button:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        /* --- Products "Coming Soon" Section --- */
+        #products {
+            background-color: #fff;
+        }
+        
+        .coming-soon-icon {
+            font-size: 4rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        /* --- About Section --- */
+        #about {
+            background-color: var(--secondary-color);
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            text-align: left;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-image {
+            flex: 1;
+            text-align: center;
+        }
+
+        .about-image img {
+            max-width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+
+        /* --- Contact Section --- */
+        .phone-button {
+            display: inline-block;
+            background-color: #25D366; /* WhatsApp Green */
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.2rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .phone-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: var(--footer-bg);
+            color: var(--footer-text);
+            padding: 20px;
+        }
+
+        /* --- Responsive Design for smaller screens --- */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 2rem; }
+
+            nav { flex-direction: column; gap: 10px; }
+            nav ul { padding-top: 10px; }
+
+            .about-content {
+                flex-direction: column-reverse;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="#home" class="logo-link">
+                <img src="images/logo.png" alt="Adey's Threads Logo" class="logo">
+                <span>Adey's Threads</span>
+            </a>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#products">Creations</a></li>
+                <li><a href="#about">About Me</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h1>Let's stitch them up!</h1>
+                <p>Join me in my incredible journey. Every stitch made with happiness.</p>
+                <a href="#about" class="cta-button">Read My Story</a>
+            </div>
+        </section>
+
+        <!-- NEW Products "Coming Soon" Section -->
+        <section id="products">
+            <div class="container">
+                <div class="coming-soon-icon">🧶</div>
+                <h2>Creations Coming Soon!</h2>
+                <p>I am busy stitching up a wonderful collection of handmade items just for you! Each piece is being crafted with lots of love and care. Please check back soon to see the full collection. I can't wait to share my creations with you!</p>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about">
+            <div class="container about-content">
+                <div class="about-text">
+                    <h2>My Story</h2>
+                    <p>When I was 7 years old my grandmother asked, "You want to learn crochet?" and I said sure! My grandmother taught me simple stitches like single crochet, double crochet, and others, and I quickly fell in love with it.</p>
+                    <p>Then I taught my friends how to make bracelets. They loved it too! When I saw how many people liked it, I started a club with my friend and I wrote a proposal to our school's leadership manager. Guess what? They said yes! Me and my friend were ecstatic.</p>
+                    <p>Now I'm creating a whole collection to present to you. Hope you like it!</p>
+                </div>
+                <div class="about-image">
+                    <img src="images/adey-at-computer.jpg" alt="Adey smiling at her computer">
+                </div>
+            </div>
+        </section>
+
+        <!-- NEW Contact Section with Phone Number -->
+        <section id="contact">
+            <div class="container">
+                <h2>Get In Touch!</h2>
+                <p>I'd love to hear from you! If you have any questions, want to know more about my upcoming products, or just want to say hello, please call or send a message.</p>
+                
+                <!-- This link will open the phone dialer on mobile phones -->
+                <a href="tel:0911744779" class="phone-button">
+                    📞 Call or Message: 0911 744 779
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2024 Adey's Threads. Handmade with love and care.</p>
+    </footer>
+
+</body>
+</html>
